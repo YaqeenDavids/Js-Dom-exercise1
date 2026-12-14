@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Magical Spell Generator</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background-color: #aeaabe;
+        padding: 30px;
+      }
+
+      h1 {
+        color: purple;
+      }
+
+      #spellArea {
+        width: 300px;
+        min-height: 100px;
+        margin: 20px auto;
+        padding: 20px;
+        border: 2px solid purple;
+        border-radius: 10px;
+        background-color: rgb(225, 121, 195);
+        font-size: 20px;
+        font-weight: bold;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      button {
+        padding: 10px 20px;
+        margin: 10px;
+        cursor: pointer;
+        font-size: 16px;
+        background-color: aquamarine;
+      }
+
+      ul {
+        list-style-type: none;
+        padding: 0;
+      }
+
+      li {
+        margin: 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Welcome to the Magical Spell Generator!</h1>
+
+    <div id="spellArea">Your magical ingredient will appear here...</div>
+
+    <button id="generateButton">Generate Spell</button>
+    <button id="resetButton">Reset</button>
+
+    <ul id="ingredientsList">
+      <li>Dragon Scale</li>
+      <li>Phoenix Feather</li>
+      <li>Unicorn Horn</li>
+    </ul>
+
+    <script>
+      const generateButton = document.getElementById("generateButton");
+      const resetButton = document.getElementById("resetButton");
+      const spellArea = document.getElementById("spellArea");
+      const ingredients = document.querySelectorAll("#ingredientsList li");
+
+      function randomColor() {
+        const r = Math.floor(Math.random() * 256);
+        const g = Math.floor(Math.random() * 256);
+        const b = Math.floor(Math.random() * 256);
+        return `rgb(${r}, ${g}, ${b})`;
+      }
+
+      generateButton.addEventListener("click", () => {
+        let count = 3;
+
+        spellArea.textContent = count;
+
+        const countdown = setInterval(() => {
+          count--;
+
+          if (count > 0) {
+            spellArea.textContent = count;
+          } else {
+            clearInterval(countdown);
+
+            const randomIndex = Math.floor(Math.random() * ingredients.length);
+
+            const selectedIngredient = ingredients[randomIndex].textContent;
+
+            spellArea.textContent =
+              "✨ Spell Ingredient: " + selectedIngredient;
+
+            spellArea.style.backgroundColor = randomColor();
+          }
+        }, 1000);
+      });
+
+      resetButton.addEventListener("click", () => {
+        spellArea.textContent = "Your magical ingredient will appear here...";
+        spellArea.style.backgroundColor = "rgb(225, 121, 195)";
+      });
+    </script>
+  </body>
+</html>
